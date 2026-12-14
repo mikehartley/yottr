@@ -5,6 +5,7 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import org.springframework.validation.Errors;
 import uk.co.yottr.model.Country;
 import uk.co.yottr.model.User;
 import uk.co.yottr.validator.Inoffensive;
@@ -50,7 +51,7 @@ public abstract class PersonalDetailsForm {
     @NotNull
     private String postcode;
 
-    // what they're on Yottr as: at least one (isCrewOrOwner)
+    // what they're on Yottr as: at least one (isCrewOrOwner), and owner while they have listings
     private boolean crew;
 
     private boolean owner;
@@ -88,6 +89,16 @@ public abstract class PersonalDetailsForm {
     @AssertTrue(message = "Tick at least one.")
     public boolean isCrewOrOwner() {
         return crew || owner;
+    }
+
+    /**
+     * Refuses unticking owner while the member has listings, which they'd then have no way to manage. It needs the
+     * member, so the controllers call it alongside the annotated checks.
+     */
+    public void checkStillOwnerOfAnyListings(User member, Errors errors) {
+        if (!owner && !member.getBoatListings().isEmpty()) {
+            errors.rejectValue("owner", "owner.hasListings", "Not while there are listings. Delete them first.");
+        }
     }
 
     public boolean isCrew() {

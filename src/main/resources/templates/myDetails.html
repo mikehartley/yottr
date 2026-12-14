@@ -10,6 +10,13 @@
             <div class="alert alert-success" id="mydetails-updated-msg" th:if="${param.updated != null}">
                 Your details are saved.
             </div>
+            <!--/* MemberSides sends a member here from a page that isn't for the side they're on */-->
+            <div class="alert alert-info" id="mydetails-for-crew-msg" th:if="${param.forCrew != null}">
+                That's for crew. Tick "as crew" below to use it.
+            </div>
+            <div class="alert alert-info" id="mydetails-for-owners-msg" th:if="${param.forOwners != null}">
+                That's for owners. Tick "as an owner" below to use it.
+            </div>
 
             <form method="post" th:action="@{/s/myDetails}" th:object="${user}" id="signup-form" class="yottr-card p-4" novalidate="novalidate">
                 <dl class="row mb-3">

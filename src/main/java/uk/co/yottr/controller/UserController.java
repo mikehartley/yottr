@@ -90,6 +90,7 @@ public class UserController {
                                         Principal principal) {
 
         final User userForUpdate = userService.findMember(principal.getName());
+        myDetailsForm.checkStillOwnerOfAnyListings(userForUpdate, bindingResult);
 
         if (bindingResult.hasErrors()) {
             LOG.info("Errors from myDetails: {}", bindingResult.getAllErrors());

@@ -8,6 +8,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.validation.BeanPropertyBindingResult;
+import org.springframework.validation.Errors;
 import uk.co.yottr.model.*;
 import uk.co.yottr.repository.UserRepository;
 import uk.co.yottr.testconfig.UnitConfig;
@@ -51,6 +53,30 @@ public class FormsTest {
         form.setAboutMe("Keen.");
         form.setCrew(true);
         return form;
+    }
+
+    @Test
+    public void aMemberWithListingsCantStopBeingAnOwner() {
+        final User member = aUser().withBoat().build();
+        final MyDetailsForm form = MyDetailsForm.from(member);
+        form.setOwner(false);
+        final Errors errors = new BeanPropertyBindingResult(form, "user");
+
+        form.checkStillOwnerOfAnyListings(member, errors);
+
+        assertEquals("Not while there are listings. Delete them first.", errors.getFieldError("owner").getDefaultMessage());
+    }
+
+    @Test
+    public void aMemberWithoutListingsCanStopBeingAnOwner() {
+        final User member = aUser().build();
+        final MyDetailsForm form = MyDetailsForm.from(member);
+        form.setOwner(false);
+        final Errors errors = new BeanPropertyBindingResult(form, "user");
+
+        form.checkStillOwnerOfAnyListings(member, errors);
+
+        assertFalse(errors.hasErrors());
     }
 
     @Test

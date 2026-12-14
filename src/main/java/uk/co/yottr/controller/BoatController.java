@@ -67,6 +67,7 @@ public class BoatController {
         this.testUsers = testUsers;
     }
 
+    @ForOwners
     @RequestMapping(value = "/s/listings/new", method = RequestMethod.GET)
 	public ModelAndView newListingPage(Principal principal) {
         final User user = userService.findMember(principal.getName());
@@ -84,6 +85,7 @@ public class BoatController {
     /**
      * BoatService refuses the listing with IllegalOperationException, which is a 403, if the member is at their limit.
      */
+    @ForOwners
     @RequestMapping(value = "/s/listings/new", method = RequestMethod.POST)
 	public ModelAndView newListingAction(@Valid @ModelAttribute("boat") ListingForm listingForm, BindingResult bindingResult,
                                          Principal principal) {
@@ -156,6 +158,7 @@ public class BoatController {
     public record MapListing(String reference, String title, String makeAndModel, String where, double latitude, double longitude) {
     }
 
+    @ForOwners
     @RequestMapping(value = "/s/listings/mine", method = RequestMethod.GET)
     public ModelAndView myListings(Principal principal) {
         LOG.info("My listings page");
@@ -206,6 +209,7 @@ public class BoatController {
     /**
      * The listings the member has saved, including any that other members can no longer see.
      */
+    @ForCrew
     @RequestMapping(value = "/s/listings/saved", method = RequestMethod.GET)
     public ModelAndView savedBoats(Principal principal) {
         final ModelAndView modelAndView = new ModelAndView("savedBoats");
@@ -217,6 +221,7 @@ public class BoatController {
      * Saves a listing the member can see, and goes back to the page they saved it from. htmx gets back only the
      * changed button, so the page doesn't move.
      */
+    @ForCrew
     @RequestMapping(value = "/s/listings/{boatReference}/save", method = RequestMethod.POST)
     public ModelAndView saveListing(@PathVariable String boatReference, @RequestParam(required = false) String next,
                                     HttpServletRequest request, HttpServletResponse response, Principal principal) {

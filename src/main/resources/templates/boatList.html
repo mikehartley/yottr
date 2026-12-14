@@ -154,7 +154,8 @@
     <!--/* the Save button at the foot of each listing, given to the card above; it comes back to this search */-->
     <div th:remove="all">
         <div th:fragment="saveAction" th:with="next=${searchQuery.isEmpty()} ? '/s/listings/all' : '/s/listings/all?' + ${searchQuery}">
-            <form th:replace="~{listing :: saveButton(reference=${boat.reference}, saved=${savedReferences.contains(boat.reference)}, next=${next}, inPlace=true)}">Save</form>
+            <!--/* saving is for crew; th:replace runs before th:if, so the check is on a block around it */-->
+            <th:block th:if="${sides != null and sides.crew}"><form th:replace="~{listing :: saveButton(reference=${boat.reference}, saved=${savedReferences.contains(boat.reference)}, next=${next}, inPlace=true)}">Save</form></th:block>
         </div>
     </div>
     <script th:src="@{/webjars/leaflet/dist/leaflet.js}" defer></script>

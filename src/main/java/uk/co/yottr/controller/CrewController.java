@@ -30,6 +30,7 @@ public class CrewController {
         this.crewService = crewService;
     }
 
+    @ForCrew
     @RequestMapping(value = "/s/listings/{boatReference}/crew", method = RequestMethod.POST)
     public String ask(@PathVariable String boatReference, Principal principal) {
         final Boat boat = boatService.findListingToView(boatReference, principal.getName(), Administrators.isAdministrator(principal))
@@ -64,6 +65,7 @@ public class CrewController {
     /**
      * The boats the member crews on, or has asked to.
      */
+    @ForCrew
     @RequestMapping(value = "/s/crew", method = RequestMethod.GET)
     public ModelAndView crewing(Principal principal) {
         final ModelAndView modelAndView = new ModelAndView("crewing");

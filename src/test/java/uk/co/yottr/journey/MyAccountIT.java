@@ -50,12 +50,31 @@ class MyAccountIT extends Journey {
         dave.saysTheyAre(true, false);
         assertThat(dave.menu()).contains("Boats", "Saved", "Crewing", "My Details").doesNotContain("My Listings", "Find crew", "Add a boat");
         assertThat(dave.sees()).contains("My crew profile");
+        dave.typesTheAddressOf("/s/listings/new");
+        assertThat(dave.sees()).contains("That's for owners.");
 
         dave.saysTheyAre(false, true);
         assertThat(dave.menu()).contains("Boats", "My Listings", "Find crew", "Add a boat").doesNotContain("Saved", "Crewing");
         assertThat(dave.sees()).doesNotContain("My crew profile");
+        dave.typesTheAddressOf("/s/crew");
+        assertThat(dave.sees()).contains("That's for crew.");
 
         dave.saysTheyAre(false, false);
         assertThat(dave.sees()).contains("Tick at least one.");
+    }
+
+    @Test
+    void anOwnerWithAListingCantStopBeingOne() {
+        final Person dave = member("dave");
+        dave.signsIn();
+        dave.postsAListingFor("Contessa 32");
+
+        dave.saysTheyAre(true, false);
+        assertThat(dave.sees()).contains("Not while there are listings.");
+        assertThat(dave.menu()).contains("My Listings");
+
+        dave.deletesTheirListing("Contessa 32");
+        dave.saysTheyAre(true, false);
+        assertThat(dave.menu()).doesNotContain("My Listings");
     }
 }

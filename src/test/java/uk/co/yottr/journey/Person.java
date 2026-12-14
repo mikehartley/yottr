@@ -113,6 +113,13 @@ class Person {
     }
 
     /**
+     * Goes straight to a page by typing its address, as the menu wouldn't take them there.
+     */
+    void typesTheAddressOf(String path) {
+        open(path);
+    }
+
+    /**
      * The items in the main menu, by their text.
      */
     List<String> menu() {

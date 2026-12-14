@@ -24,6 +24,7 @@ import java.util.Optional;
 
 import static org.hamcrest.Matchers.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.eq;
@@ -220,6 +221,26 @@ public class AdminControllerTest extends AbstractControllerTest {
         verify(mockUserService).findMemberById(4L);
         verify(mockUserService, never()).save(any(User.class), anyBoolean());
         assertEquals("Smith", user.getLastName(), "nothing is copied onto the member");
+    }
+
+    @Test
+    public void testEditUserCantTakeOwnerOffAMemberWithListings() throws Exception {
+        final User user = memberAlice();
+        new Boat(user);
+        when(mockUserService.findMemberById(4L)).thenReturn(Optional.of(user));
+
+        mockMvc.perform(post("/admin/user/4/edit")
+                        .param("firstName", "Alice").param("lastName", "Smith").param("email", "alice@example.test")
+                        .param("mobile", "07700 900123").param("country", "UK").param("postcode", "PO1 1AA")
+                        .param("crew", "true")
+                        .param("maxListings", "2"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("memberDetails"))
+                .andExpect(model().attributeHasFieldErrors("details", "owner"));
+
+        verify(mockUserService).findMemberById(4L);
+        verify(mockUserService, never()).save(any(User.class), anyBoolean());
+        assertTrue(user.isOwner());
     }
 
     @Test

@@ -43,6 +43,7 @@ public class CrewProfileController {
      * Saves the profile and goes back to it in My Details; if it can't be saved, it goes back there as it was
      * filled in, with its errors (UserController shows it).
      */
+    @ForCrew
     @RequestMapping(value = "/s/crewProfile", method = RequestMethod.POST)
     public String saveCrewProfile(@Valid @ModelAttribute("profile") CrewProfileForm form, BindingResult bindingResult,
                                   Principal principal, RedirectAttributes redirectAttributes) {
@@ -61,6 +62,7 @@ public class CrewProfileController {
         return "redirect:/s/myDetails?profileRemoved#crew-profile";
     }
 
+    @ForOwners
     @RequestMapping(value = "/s/crew/find", method = RequestMethod.GET)
     public ModelAndView findCrew(@ModelAttribute("search") CrewSearch search) {
         final ModelAndView modelAndView = new ModelAndView("findCrew");

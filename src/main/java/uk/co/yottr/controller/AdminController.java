@@ -97,6 +97,7 @@ public class AdminController {
     public ModelAndView editUserAction(@PathVariable long id, @Valid @ModelAttribute("details") MemberDetailsForm details,
                                        BindingResult bindingResult, RedirectAttributes redirectAttributes) {
         final User user = member(id);
+        details.checkStillOwnerOfAnyListings(user, bindingResult);
 
         if (bindingResult.hasErrors()) {
             LOG.info("Errors editing the details of {}: {}", user.getUsername(), bindingResult.getAllErrors());
