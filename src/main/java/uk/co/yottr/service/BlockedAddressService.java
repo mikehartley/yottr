@@ -19,8 +19,8 @@ import java.util.List;
  * memory and reloaded when an administrator changes it.
  *
  * Blocking here is for the odd persistent nuisance. Floods are better turned away in front of the site, by the
- * reverse proxy or fail2ban. Behind a proxy, the address is the client's only if server.forward-headers-strategy is
- * set; otherwise every request comes from the proxy.
+ * reverse proxy or fail2ban. Behind a proxy, the address is the client's only if
+ * server.request.header.forwarded.strategy is set; otherwise every request comes from the proxy.
  */
 @Service
 public class BlockedAddressService {

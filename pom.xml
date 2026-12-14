@@ -7,7 +7,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>4.1.2</version>
+		<version>4.2.0</version>
 		<relativePath/>
 	</parent>
 
@@ -21,6 +21,9 @@
 		     -Dspring-boot.run.profiles=dev,test-users -->
 		<spring-boot.run.profiles>dev</spring-boot.run.profiles>
 		<java.version>25</java.version>
+		<!-- Security releases newer than the ones Spring Boot 4.2.0 manages. Remove each once Boot catches up -->
+		<postgresql.version>42.7.15</postgresql.version>
+		<tomcat.version>11.0.30</tomcat.version>
 		<timestamp>${maven.build.timestamp}</timestamp>
 		<maven.build.timestamp.format>dd-MM-yyyy HH:mm:ss</maven.build.timestamp.format>
 	</properties>
